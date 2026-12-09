@@ -1,33 +1,35 @@
-## Description
+## What this changes
 
-Brief description of the changes in this PR.
+One paragraph. If it fixes a failure, describe the symptom, not just the fix —
+that is the part nobody can rediscover later.
 
-## Related Issue
+## Related issue
 
-Fixes #(issue number)
+Fixes #
 
-## Type of Change
+## Scope check
 
-- [ ] Bug fix (non-breaking change which fixes an issue)
-- [ ] New feature (non-breaking change which adds functionality)
-- [ ] Breaking change (fix or feature that would cause existing functionality to change)
-- [ ] Documentation update
-- [ ] Refactoring (no functional changes)
+- [ ] No `OFF_*`, `WAITER_IDX`, `SPRAY_QWORDS`, `WANT_PGOFF`, `KTEXT_LINK` or
+      `blmap.bin` change — or a measurement is attached and explained below
+- [ ] No change to the two-sample KASLR rule, the SELinux default, or the
+      "reboot is the cleanup" design
+- [ ] No new dependency on the PC side (no PowerShell, no extra tools)
 
-## Checklist
+## How it was tested
 
-- [ ] My code follows the project's style guidelines
-- [ ] I have performed a self-review of my code
-- [ ] I have commented my code, particularly in hard-to-understand areas
-- [ ] I have made corresponding changes to the documentation
-- [ ] My changes generate no new warnings
-- [ ] I have added tests that prove my fix is effective or that my feature works
-- [ ] New and existing unit tests pass locally with my changes
+- [ ] `sh build.sh clean` is warning-free
+- [ ] `sha256sum -c SHA256SUMS` passes, or checksums are updated for a rebuild
+- [ ] Run on a real `SM-A715F` / `A715FXXSBDXB1` — say which mode
+      (`calib`, `stack`, `shot`, `fops`) and what the phone did
+- [ ] `l11.c` / `slide.c` / `perfleak.c` change: the slide, both sample scores
+      and the attempt count are pasted below
 
-## Screenshots (if applicable)
+```
+paste driver output here, serial removed
+```
 
-Add screenshots to help explain your changes.
+## Docs
 
-## Additional Notes
-
-Any additional information that reviewers should know.
+- [ ] README or docs updated where behaviour changed
+- [ ] If a claim is now different, it is marked verified / derived / open
+      consistently with `docs/README.md`

@@ -3,7 +3,8 @@
 // if the kernel hands uid 2000 sample records containing kernel IPs, the
 // minimum observed IP is (near) _text and the slide falls out.
 //
-// Build: aarch64-linux-gnu-gcc -O2 -static -o perfleak perfleak.c
+// Build: aarch64-linux-gnu-gcc -O2 -static -fno-pie -no-pie -Wall
+//          -o perfleak perfleak.c   (see build.sh; no -pthread)
 #define _GNU_SOURCE
 #include <errno.h>
 #include <linux/perf_event.h>
