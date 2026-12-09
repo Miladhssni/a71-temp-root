@@ -1,0 +1,14 @@
+# Local noise
+.env
+.DS_Store
+Thumbs.db
+
+# Build leftovers (the checked-in binaries are the release, not build output)
+*.o
+*.d
+*.out
+perf*.txt
+
+# Editor
+.vscode/
+.idea/

@@ -1,0 +1,19 @@
+# Never munge binaries: l11, rsh and slide are static aarch64 ELFs that are
+# pushed to the phone byte for byte, and blmap.bin is read at runtime.
+l11       binary
+rsh       binary
+slide     binary
+perfleak  binary
+blmap.bin binary
+
+# Sources and docs are shared across Windows, the container and the phone.
+# LF everywhere except the batch driver, where CRLF is required for the parser.
+*.c    text eol=lf
+*.py   text eol=lf
+*.sh   text eol=lf
+*.md   text eol=lf
+*.cmd  text eol=crlf
+LICENSE       text eol=lf
+SHA256SUMS    text eol=lf
+.gitignore    text eol=lf
+.gitattributes text eol=lf
