@@ -5,13 +5,17 @@ rsh       binary
 slide     binary
 perfleak  binary
 blmap.bin binary
+*.png     binary
 
 # Sources and docs are shared across Windows, the container and the phone.
 # LF everywhere except the batch driver, where CRLF is required for the parser.
 *.c    text eol=lf
+*.h    text eol=lf
 *.py   text eol=lf
 *.sh   text eol=lf
 *.md   text eol=lf
+*.cff  text eol=lf
+*.yml  text eol=lf
 *.cmd  text eol=crlf
 LICENSE       text eol=lf
 SHA256SUMS    text eol=lf

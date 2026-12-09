@@ -5,15 +5,20 @@
 # works on a clean machine with nothing but docker:
 #
 #   docker build -t a71kbuild - <<'EOF'
-#   FROM debian:stable-slim
+#   FROM ubuntu:20.04
+#   ENV DEBIAN_FRONTEND=noninteractive
 #   RUN apt-get update && apt-get install -y --no-install-recommends \
 #         gcc-aarch64-linux-gnu libc6-dev-arm64-cross ca-certificates && \
 #       rm -rf /var/lib/apt/lists/*
 #   EOF
 #
+# That base matters: it ships GCC 9.4.0 / binutils 2.34, and with it the four
+# binaries rebuild byte for byte (see SHA256SUMS). A newer toolchain may produce
+# working but different bytes, so the checksums would no longer match.
+#
 # Usage (from anywhere):
-#   sh tools/a71/build.sh          # build, normal warnings
-#   sh tools/a71/build.sh clean    # same, with -Werror (the tree is clean)
+#   sh build.sh          # build, normal warnings
+#   sh build.sh clean    # same, with -Werror (the tree is clean)
 #
 # Produces, next to this script:
 #   l11       the GhostLock kernel R/W exploit (the deliverable)

@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If this work helps your research, cite it as below."
+title: "a71-temp-root: temporary uid 0 on a locked-bootloader Galaxy A71"
+abstract: >-
+  A port of the GhostLock rt_sigreturn stack-spray technique to the Samsung
+  Galaxy A71 (SM-A715F, a71naxx) shipped Linux 4.14.190 kernel for firmware
+  A715FXXSBDXB1. The exploit takes an unprivileged adb shell to uid 0 in the
+  kernel domain for the duration of one boot, without unlocking the bootloader
+  and without writing to flash. It includes an unprivileged KASLR recovery
+  method based on perf_event_open callchain sampling scored against the
+  kernel's branch-link sites.
+authors:
+  - given-names: "Milix"
+    alias: "Miladhssni"
+    website: "https://github.com/Miladhssni"
+repository-code: "https://github.com/Miladhssni/a71-temp-root"
+url: "https://github.com/Miladhssni/a71-temp-root"
+license: MIT
+version: 1.0.0
+date-released: "2026-12-09"
+keywords:
+  - android
+  - arm64
+  - kernel-exploit
+  - kaslr
+  - galaxy-a71
+  - sm-a715f
+  - security-research
+references:
+  - type: software
+    title: "GhostLock-MatePad11"
+    authors:
+      - name: "natsuu233"
+    repository-code: "https://github.com/natsuu233/GhostLock-MatePad11"
+    notes: "Upstream technique and tutorial for the rt_sigreturn stack spray."

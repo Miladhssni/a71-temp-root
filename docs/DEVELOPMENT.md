@@ -9,7 +9,8 @@ You need Docker and nothing else. Create the toolchain image once:
 
 ```sh
 docker build -t a71kbuild - <<'EOF'
-FROM debian:stable-slim
+FROM ubuntu:20.04
+ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install -y --no-install-recommends \
       gcc-aarch64-linux-gnu libc6-dev-arm64-cross ca-certificates && \
     rm -rf /var/lib/apt/lists/*
@@ -23,9 +24,11 @@ sh build.sh          # normal warnings
 sh build.sh clean    # -Werror; the tree is clean today
 ```
 
-It writes `l11`, `rsh`, `slide` and `perfleak` next to the sources. The flags are `-O2
--static -fno-pie -no-pie -pthread`: everything is pushed to the phone and run
-there as uid 2000 (or uid 0 for `rsh`), so nothing may depend on a loader.
+It writes `l11`, `rsh`, `slide` and `perfleak` next to the sources. The flags are
+`-O2 -static -fno-pie -no-pie -pthread` (`perfleak` gets the same set without
+`-pthread`, because it has no threads and the flag changes its bytes): everything
+is pushed to the phone and run there as uid 2000 (or uid 0 for `rsh`), so nothing
+may depend on a loader.
 
 `blmap.bin` is generated offline from the kernel image and checked in, so a
 runtime run needs neither Python nor the 49 MB image:

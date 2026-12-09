@@ -3,9 +3,10 @@
 Useful things you can do here, roughly in order of how much they would help:
 
 - **Port it to another A71 firmware.** This is the big one. One build works
-  today; every other build needs its own offsets. See
-  [docs/how-it-works.md](docs/how-it-works.md) for how each constant was
-  measured, and [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for the build.
+  today; every other build needs its own offsets. Start from
+  [docs/OFFSETS.md](docs/OFFSETS.md) for what has to be re-measured, then open a
+  [firmware port request](https://github.com/Miladhssni/a71-temp-root/issues/new?template=firmware_port_request.md)
+  with the image and the `getprop` values. Do not send guessed constants.
 - **Write a POSIX driver.** `rootshell.cmd` is batch because that is what the
   author uses. A `rootshell.sh` that does the same steps — push, derive slide,
   stage the server, wait for `/data/.l11/ready`, connect with `nc` — would open

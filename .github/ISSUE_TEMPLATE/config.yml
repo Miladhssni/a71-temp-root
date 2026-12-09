@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security report
+    url: https://github.com/Miladhssni/a71-temp-root/security/advisories/new
+    about: Report a vulnerability privately. Do not open a public issue for a security problem.
+  - name: Read the documentation first
+    url: https://github.com/Miladhssni/a71-temp-root/tree/main/docs
+    about: Architecture, KASLR, offsets, reproduction and troubleshooting.

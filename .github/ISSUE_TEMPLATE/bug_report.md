@@ -1,40 +1,70 @@
 ---
-name: Bug Report
-about: Report a bug to help us improve
+name: Bug report
+about: Something is wrong on a supported device (SM-A715F / A715FXXSBDXB1)
 title: '[BUG] '
 labels: bug
 assignees: ''
 ---
 
-## Bug Description
+## Before you paste anything
 
-A clear and concise description of what the bug is.
+Remove your serial number, your adb key, and any file paths that identify you.
+The serial is printed by the driver on its first line and by `adb devices`.
 
-## Steps to Reproduce
+## Device check
 
-1. Go to '...'
-2. Click on '...'
-3. Scroll down to '...'
-4. See error
+Run these and paste the output:
 
-## Expected Behavior
+```sh
+adb shell getprop ro.product.device
+adb shell getprop ro.bootloader
+adb shell getprop ro.build.display.id
+adb shell uname -r
+```
 
-A clear and concise description of what you expected to happen.
+- [ ] `ro.product.device` is `a71naxx`
+- [ ] `ro.bootloader` is `A715FXXSBDXB1`
+- [ ] `uname -r` is `4.14.190-27200287-abA715FXXSBDXB1`
 
-## Actual Behavior
+If any of those do not match, this is a
+[firmware port request](https://github.com/Miladhssni/a71-temp-root/issues/new?template=firmware_port_request.md),
+not a bug.
 
-What actually happened instead.
+## What happened
 
-## Screenshots
+- Command you ran (`rootshell.cmd …`):
+- First run in this boot, or a repeat?
+- Did the phone reboot by itself?
+- Driver output (the whole block, serial redacted):
 
-If applicable, add screenshots to help explain your problem.
+```
+paste here
+```
+
+## Files from the phone
+
+```sh
+adb shell tail -40 /data/local/tmp/l11.out
+adb shell cat /data/.l11/root-id
+adb shell cat /data/.l11/mnt.err
+```
+
+```
+paste here
+```
+
+## Integrity
+
+- [ ] `sha256sum -c SHA256SUMS` passes
+- [ ] or: I rebuilt with `sh build.sh` and the hashes match
 
 ## Environment
 
-- OS: [e.g., macOS 14.0, Ubuntu 22.04, Windows 11]
-- Version: [e.g., 1.0.0]
-- Node/Python/etc version: [if applicable]
+- Host OS and shell (`cmd.exe` / other):
+- Docker version, if you rebuilt:
+- adb version:
 
-## Additional Context
+## Anything else
 
-Add any other context about the problem here.
+Screen messages, whether the device was busy, other apps competing for perf,
+multi-user setup, and so on.

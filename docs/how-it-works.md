@@ -1,5 +1,10 @@
 # How it works: lane11 (rt_sigreturn stack spray) on SM-A715F
 
+> This is the original derivation, kept as it was written during development:
+> dated notes, wrong turns and panics included. For the organised version start
+> at [EXPLOIT.md](EXPLOIT.md), [KASLR.md](KASLR.md) and [OFFSETS.md](OFFSETS.md);
+> section numbers here are what those pages cite.
+
 Target: SM-A715F (a71naxx), kernel `4.14.190-27200287-abA715FXXSBDXB1`,
 bootloader `A715FXXSBDXB1`, `nokaslr`, 4 KB pages, 39-bit VA.
 
